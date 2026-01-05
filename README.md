@@ -11,6 +11,31 @@ Ce projet comprend deux applications Flutter qui travaillent ensemble pour garan
 | **Dashcam Blackbox** | Android | Enregistre les vidéos et génère des empreintes numériques (hashes) |
 | **Insurance Interface** | Windows | Vérifie l'authenticité des vidéos soumises |
 
+---
+
+## 📦 Téléchargement Rapide
+
+Les applications pré-compilées sont disponibles dans le dossier `releases/` :
+
+| Application | Fichier | Taille |
+|-------------|---------|--------|
+| 📱 **Android** | [`releases/DashcamBlackbox.apk`](releases/DashcamBlackbox.apk) | ~48 MB |
+| 💻 **Windows** | [`releases/InsuranceInterface/`](releases/InsuranceInterface/) | ~92 MB |
+
+### Installation rapide
+
+#### Android (Dashcam)
+1. Copiez `DashcamBlackbox.apk` sur votre téléphone
+2. Activez "Sources inconnues" dans les paramètres
+3. Installez l'APK
+
+#### Windows (Insurance Interface)
+1. Copiez tout le dossier `InsuranceInterface/` sur votre PC
+2. Lancez `flutter_application_insurance_interface.exe`
+3. ⚠️ **Prérequis** : FFmpeg doit être installé ([télécharger](https://ffmpeg.org/download.html))
+
+> 💡 Ces builds utilisent l'instance Supabase de démonstration. Pour une utilisation en production, recompilez avec vos propres clés.
+
 ### 🔐 Principe de fonctionnement
 
 ```
@@ -40,6 +65,8 @@ Ce projet comprend deux applications Flutter qui travaillent ensemble pour garan
 ---
 
 ## 🚀 Installation
+
+> 💡 **Installation rapide** : Utilisez les fichiers du dossier `releases/` si vous voulez juste tester. Les instructions ci-dessous sont pour compiler depuis les sources.
 
 ### Prérequis
 
@@ -195,6 +222,11 @@ Les frames sont extraites à intervalles **exacts de 5 secondes** :
 
 ```
 Projet blackbox/
+├── releases/                              # 📦 Applications pré-compilées
+│   ├── DashcamBlackbox.apk               # APK Android (~48 MB)
+│   └── InsuranceInterface/               # App Windows
+│       └── flutter_application_insurance_interface.exe
+│
 ├── flutter_application_blackbox/          # App Android (Dashcam)
 │   ├── lib/
 │   │   ├── main.dart                      # Point d'entrée
@@ -274,6 +306,33 @@ flutter build apk --debug
 **Cause** : Le session ID a expiré ou n'existe pas
 
 **Solution** : Vérifier que les hashes ont bien été uploadés (voir logs Android)
+
+---
+
+## 🏗️ Compilation depuis les sources
+
+Pour recompiler les applications avec vos propres clés Supabase :
+
+### Générer l'APK Android
+
+```powershell
+cd "flutter_application_blackbox"
+$env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17.0.16.8-hotspot"
+flutter build apk --release `
+    --dart-define=SUPABASE_URL=https://VOTRE_URL.supabase.co `
+    --dart-define=SUPABASE_KEY=VOTRE_CLE_ANON
+# APK généré dans: build/app/outputs/flutter-apk/app-release.apk
+```
+
+### Générer l'EXE Windows
+
+```powershell
+cd "flutter_application_insurance_interface"
+flutter build windows --release `
+    --dart-define=SUPABASE_URL=https://VOTRE_URL.supabase.co `
+    --dart-define=SUPABASE_KEY=VOTRE_CLE_ANON
+# EXE généré dans: build/windows/x64/runner/Release/
+```
 
 ---
 
