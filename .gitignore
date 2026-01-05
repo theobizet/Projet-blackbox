@@ -1,0 +1,64 @@
+# =============================================================================
+# Projet Blackbox - Gitignore Global
+# =============================================================================
+
+# IDE et éditeurs
+/.vscode
+.idea/
+*.swp
+*.swo
+*~
+
+# Fichiers de documentation obsolètes
+/CONSIGNES_FINAL.md
+/CONSIGNES_IMPLEMENTATION.md
+
+# Fichiers système
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Fichiers temporaires
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Clés et secrets (IMPORTANT - NE JAMAIS COMMIT!)
+*.env
+.env.*
+secrets/
+*.pem
+*.key
+*.keystore
+*.jks
+key.properties
+
+# Configuration locale
+local.properties
+
+# Build outputs
+build/
+
+# Vidéos de test (volumineuses)
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# Sessions de test dashcam
+dashcam_session_*/
+dashcam_*.mp4
+
+# Dossier SQL-Queries (scripts SQL temporaires)
+SLQ-Queries/
+

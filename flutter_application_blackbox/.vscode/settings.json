@@ -1,0 +1,6 @@
+{
+    "cmake.sourceDirectory": "C:/Users/theob/Documents/Projets Hammoudi/flutter_application_blackbox/windows/flutter",
+    "deno.enable": true,
+    "deno.lint": true,
+    "deno.unstable": false
+}

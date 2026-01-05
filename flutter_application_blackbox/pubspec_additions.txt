@@ -1,0 +1,10 @@
+# Ajoutez ces dépendances à pubspec.yaml dans la section dependencies:
+
+  # Pour la persistance locale
+  shared_preferences: ^2.2.2
+  
+  # Pour obtenir les infos de l'appareil (optionnel mais recommandé)
+  device_info_plus: ^9.1.1
+
+# Commande à exécuter:
+# flutter pub add shared_preferences device_info_plus
